@@ -53,10 +53,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainApp() {
     val context = LocalContext.current
-    var result = remember {
-        mutableStateOf("Resultado APARECE aqui!")
+    val result = remember { mutableStateOf("Resultado APARECE aqui!")}
+    val bet = remember { mutableStateOf("") }
 
-    }
+
 
     // remember;
     // permite lembrar o estado da invocação de recomposição anterior
@@ -94,12 +94,12 @@ fun MainApp() {
                         keyboardType = KeyboardType.Number,
                         imeAction = ImeAction.Done
                     ),
-                    value = "" ,
+                    value = bet.value ,
                     label = {
                         Text("Digite um número entre 6 e 15")
                     },
                     onValueChange = {
-
+                        bet.value = validadeInput(it)
                     }
                 )
 
@@ -110,7 +110,7 @@ fun MainApp() {
                 )
 
                 Button(onClick = {
-                    val res = numberGenerator(context, 20)
+                    val res = numberGenerator(context, bet.value.toInt())
                     result.value = res
                 }) {
                     Text("Gerar Números")
@@ -118,6 +118,14 @@ fun MainApp() {
             }
         }
     }
+}
+
+fun validadeInput(input: String): String{
+    // Remove todoo mundo que nao seja o valor da string que passei "0123456789"
+    val filteredChars = input.filter{
+        it in "0123456789"
+    }
+    return filteredChars
 }
 
 fun numberGenerator(context: Context, qtd: Int): String{
